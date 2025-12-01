@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Poster Pameran - Smart Attendance ITERA</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Roboto+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --itera-gold: #d4af37;
+        --itera-gold-light: #f1c40f;
+        --bg-dark: #0f0f0f;
+        --card-bg: #1a1a1a;
+        --text-light: #f3f4f6;
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        background-color: #222;
+        color: var(--text-light);
+        display: flex;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      /* A1 Aspect Ratio Simulator for Web View */
+      .poster-container {
+        width: 100%;
+        max-width: 800px; /* Scaled down for screen */
+        aspect-ratio: 1 / 1.414; /* A Series Aspect Ratio */
+        background: radial-gradient(
+          circle at top right,
+          #333 0%,
+          var(--bg-dark) 60%
+        );
+        border: 1px solid #333;
+        box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        padding: 2rem;
+      }
+
+      /* Gold Accents */
+      .text-gold {
+        color: var(--itera-gold);
+      }
+      .border-gold {
+        border-color: var(--itera-gold);
+      }
+      .bg-gold {
+        background-color: var(--itera-gold);
+      }
+
+      .gradient-text {
+        background: linear-gradient(to right, #d4af37, #f1c40f, #d4af37);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-size: 200% auto;
+        animation: shine 3s linear infinite;
+      }
+
+      @keyframes shine {
+        to {
+          background-position: 200% center;
+        }
+      }
+
+      /* Custom Box Styles */
+      .glass-panel {
+        background: rgba(30, 30, 30, 0.7);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(212, 175, 55, 0.3);
+        border-radius: 12px;
+      }
+
+      /* Flowchart Connector Lines */
+      .flow-line {
+        height: 2px;
+        background: var(--itera-gold);
+        flex-grow: 1;
+        margin: 0 10px;
+        position: relative;
+      }
+      .flow-line::after {
+        content: ">";
+        position: absolute;
+        right: -5px;
+        top: -10px;
+        color: var(--itera-gold);
+        font-weight: bold;
+      }
+
+      /* Mockup UI */
+      .mockup-window {
+        background: #000;
+        border: 2px solid var(--itera-gold);
+        border-radius: 8px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 0 30px rgba(212, 175, 55, 0.15);
+      }
+
+      .scan-line {
+        position: absolute;
+        width: 100%;
+        height: 2px;
+        background: var(--itera-gold);
+        box-shadow: 0 0 10px var(--itera-gold);
+        top: 0;
+        animation: scan 2s linear infinite;
+        z-index: 10;
+      }
+
+      @keyframes scan {
+        0% {
+          top: 0%;
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          top: 100%;
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="poster-container">
+      <!-- Background Decor -->
+      <div
+        class="absolute top-0 right-0 w-64 h-64 bg-yellow-600 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-pulse"
+      ></div>
+      <div
+        class="absolute bottom-0 left-0 w-96 h-96 bg-yellow-700 rounded-full mix-blend-multiply filter blur-3xl opacity-10"
+      ></div>
+
+      <!-- 1. HEADER -->
+      <header
+        class="flex justify-between items-center mb-6 border-b border-gray-700 pb-4"
+      >
+        <div class="flex items-center gap-4">
+          <!-- Logo Placeholders -->
+          <div
+            class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-black font-bold text-xs border-2 border-yellow-500"
+          >
+            <image
+              src="D:\User\Havidz Ridho\Project\tubes_deep_learning\logoITERA.png"
+              alt="ITERA Logo"
+              class="w-12 h-12 object-contain">
+          </div>
+          <div
+            class="w-16 h-16 bg-gray-800 rounded-full flex items-center justify-center text-white font-bold text-xs border border-gray-600"
+          >
+            <image
+              src="D:\User\Havidz Ridho\Project\tubes_deep_learning\IF-ITERA.png"
+              alt="IF ITERA"
+              class="w-12 h-12 object-contain">
+          </div>
+        </div>
+
+        <div class="text-right">
+          <h1
+            class="text-5xl font-black uppercase tracking-tighter gradient-text"
+          >
+            SMART ATTENDANCE
+          </h1>
+          <p class="text-lg text-gray-300 tracking-wide font-light mt-1">
+            Sistem Presensi Wajah Berbasis
+            <span class="text-gold font-bold">FaceNet</span> &
+            <span class="text-gold font-bold">Few-Shot Learning</span>
+          </p>
+          <p class="text-sm text-gray-500 mt-1 font-mono">
+            Tugas Besar Pembelajaran Mendalam 2025
+          </p>
+        </div>
+      </header>
+
+      <!-- MAIN GRID LAYOUT -->
+      <div class="grid grid-cols-12 gap-6 flex-grow">
+        <!-- LEFT COLUMN (30%) -->
+        <div class="col-span-4 flex flex-col gap-5">
+          <!-- 2. LATAR BELAKANG -->
+          <div class="glass-panel p-5">
+            <h2
+              class="text-xl font-bold text-gold mb-3 flex items-center gap-2"
+            >
+              <i class="fas fa-lightbulb"></i> LATAR BELAKANG
+            </h2>
+            <ul class="space-y-3 text-sm">
+              <li class="flex items-start gap-3">
+                <div class="mt-1 text-red-500">
+                  <i class="fas fa-times-circle"></i>
+                </div>
+                <p class="text-gray-300">
+                  <strong class="text-white">Masalah:</strong> Presensi manual
+                  lambat & rawan manipulasi (titip absen).
+                </p>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="mt-1 text-green-500">
+                  <i class="fas fa-check-circle"></i>
+                </div>
+                <p class="text-gray-300">
+                  <strong class="text-white">Solusi:</strong> Biometrik wajah
+                  <i>touchless</i>, cepat, & akurat.
+                </p>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="mt-1 text-blue-400">
+                  <i class="fas fa-rocket"></i>
+                </div>
+                <p class="text-gray-300">
+                  <strong class="text-white">Tantangan:</strong> Data minim (5
+                  foto/orang). Solusi:
+                  <span class="text-gold">Transfer Learning</span>.
+                </p>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 3. METODOLOGI -->
+          <div class="glass-panel p-5 flex-grow">
+            <h2
+              class="text-xl font-bold text-gold mb-4 flex items-center gap-2"
+            >
+              <i class="fas fa-cogs"></i> ARSITEKTUR
+            </h2>
+
+            <div class="flex flex-col gap-4 relative">
+              <!-- Step 1 -->
+              <div class="flex items-center gap-3">
+                <div
+                  class="bg-gray-800 p-2 rounded border border-gray-600 w-10 h-10 flex items-center justify-center text-gold"
+                >
+                  <i class="fas fa-camera"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-sm">Input</h4>
+                  <p class="text-xs text-gray-400">Webcam Stream</p>
+                </div>
+              </div>
+              <div
+                class="h-4 border-l-2 border-dashed border-gray-600 ml-5"
+              ></div>
+
+              <!-- Step 2 -->
+              <div class="flex items-center gap-3">
+                <div
+                  class="bg-gray-800 p-2 rounded border border-gray-600 w-10 h-10 flex items-center justify-center text-blue-400"
+                >
+                  <i class="fas fa-expand"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-sm">Detection</h4>
+                  <p class="text-xs text-gray-400">MTCNN (Crop)</p>
+                </div>
+              </div>
+              <div
+                class="h-4 border-l-2 border-dashed border-gray-600 ml-5"
+              ></div>
+
+              <!-- Step 3 -->
+              <div
+                class="flex items-center gap-3 bg-gray-800 p-2 rounded border border-gold"
+              >
+                <div
+                  class="bg-gold text-black p-2 rounded font-bold w-10 h-10 flex items-center justify-center"
+                >
+                  DL
+                </div>
+                <div>
+                  <h4 class="font-bold text-sm text-gold">
+                    Feature Extraction
+                  </h4>
+                  <p class="text-xs text-gray-400">
+                    FaceNet (InceptionResnetV1)
+                  </p>
+                  <span class="text-[10px] bg-gray-700 px-1 rounded text-white"
+                    >Pretrained VGGFace2</span
+                  >
+                </div>
+              </div>
+              <div
+                class="h-4 border-l-2 border-dashed border-gray-600 ml-5"
+              ></div>
+
+              <!-- Step 4 -->
+              <div class="flex items-center gap-3">
+                <div
+                  class="bg-gray-800 p-2 rounded border border-gray-600 w-10 h-10 flex items-center justify-center text-green-400"
+                >
+                  <i class="fas fa-check"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-sm">Classification</h4>
+                  <p class="text-xs text-gray-400">Euclidean Distance</p>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="mt-4 pt-4 border-t border-gray-700 flex justify-around opacity-70 grayscale hover:grayscale-0 transition-all"
+            >
+              <!-- Tech Stack Icons Placeholders -->
+              <div class="text-center">
+                <i class="fas fa-fire text-orange-500 text-2xl"></i>
+                <div class="text-[10px] mt-1">PyTorch</div>
+              </div>
+              <div class="text-center">
+                <i class="fas fa-cubes text-red-500 text-2xl"></i>
+                <div class="text-[10px] mt-1">Streamlit</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CENTER & RIGHT COLUMN (70%) -->
+        <div class="col-span-8 flex flex-col gap-6">
+          <!-- 4. IMPLEMENTASI UI (HERO SECTION) -->
+          <div class="glass-panel p-2 border-gold h-[55%] relative group">
+            <div
+              class="absolute -top-3 -right-3 bg-gold text-black font-bold px-3 py-1 text-sm rounded shadow-lg z-20"
+            >
+              LIVE DEMO
+            </div>
+
+            <!-- Mockup Container -->
+            <div class="mockup-window h-full w-full bg-black flex relative">
+              <!-- Sidebar Mockup -->
+              <div
+                class="w-1/4 bg-gray-900 border-r border-gray-800 p-3 hidden sm:block"
+              >
+                <div class="h-4 w-20 bg-gray-700 rounded mb-4"></div>
+                <div
+                  class="h-8 w-full bg-gray-800 rounded mb-2 border-l-4 border-gold"
+                ></div>
+                <div
+                  class="h-8 w-full bg-gray-800 rounded mb-2 opacity-50"
+                ></div>
+                <div
+                  class="h-8 w-full bg-gray-800 rounded mb-2 opacity-50"
+                ></div>
+
+                <div class="mt-auto pt-10">
+                  <div class="text-xs text-gray-500">Threshold: 0.6</div>
+                  <div class="h-1 w-full bg-gray-700 rounded mt-1">
+                    <div class="h-1 w-2/3 bg-gold rounded"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Video Feed Mockup -->
+              <div
+                class="flex-grow relative flex items-center justify-center bg-[#111]"
+              >
+                <div class="scan-line"></div>
+
+                <!-- Simulated Face Box -->
+                <div
+                  class="relative border-2 border-green-500 w-48 h-56 rounded-lg flex flex-col justify-end overflow-hidden shadow-[0_0_20px_rgba(34,197,94,0.3)]"
+                >
+                  <!-- Face placeholder (Icon) -->
+                  <i
+                    class="fas fa-user text-6xl text-gray-700 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
+                  ></i>
+
+                  <!-- Label -->
+                  <div
+                    class="bg-green-500 text-black font-bold text-center py-1 text-sm"
+                  >
+                    <i class="fas fa-check-circle"></i> HAVIDZ
+                  </div>
+                  <div
+                    class="absolute top-0 right-0 bg-black/50 text-green-400 text-[10px] px-1 font-mono"
+                  >
+                    Prob: 98.2%
+                  </div>
+                </div>
+
+                <div
+                  class="absolute bottom-4 left-4 bg-black/70 px-3 py-1 rounded border border-gray-700 text-xs font-mono text-green-400"
+                >
+                  <span class="animate-pulse">●</span> FPS: 24.5 | Latency:
+                  0.04s
+                </div>
+              </div>
+            </div>
+            <p class="text-center text-gray-400 text-xs mt-2 italic">
+              Antarmuka Responsif (Dark Mode) berbasis Streamlit
+            </p>
+          </div>
+
+          <!-- 5. HASIL & PERFORMA -->
+          <div class="grid grid-cols-2 gap-4 h-[40%]">
+            <!-- Stats Card -->
+            <div
+              class="glass-panel p-5 flex flex-col justify-center items-center text-center bg-gradient-to-br from-gray-900 to-gray-800"
+            >
+              <h3 class="text-gray-400 text-sm uppercase tracking-wider mb-2">
+                Akurasi Validasi
+              </h3>
+              <div class="text-5xl font-black text-gold drop-shadow-lg">
+                70.37%
+              </div>
+              <p class="text-xs text-gray-500 mt-2 px-4">
+                Dataset: 71 Kelas Mahasiswa<br />(Hanya 5 Foto/Kelas)
+              </p>
+            </div>
+
+            <!-- Details & Conclusion -->
+            <div class="flex flex-col gap-4">
+              <div
+                class="glass-panel p-4 flex-grow flex flex-col justify-center"
+              >
+                <h3 class="text-gold font-bold mb-2 text-sm uppercase">
+                  Performa Model
+                </h3>
+                <div class="space-y-2">
+                  <div
+                    class="flex justify-between items-center border-b border-gray-700 pb-1"
+                  >
+                    <span class="text-sm text-gray-300">Total Kelas</span>
+                    <span class="font-bold font-mono">71 Orang</span>
+                  </div>
+                  <div
+                    class="flex justify-between items-center border-b border-gray-700 pb-1"
+                  >
+                    <span class="text-sm text-gray-300">Waktu Inferensi</span>
+                    <span class="font-bold font-mono text-green-400"
+                      >< 1 Detik</span
+                    >
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-gray-300">Metode</span>
+                    <span
+                      class="font-bold text-xs bg-gray-700 px-2 py-0.5 rounded text-gold"
+                      >Few-Shot Learning</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="glass-panel p-4 bg-gold/10 border-gold border-opacity-50"
+              >
+                <h3 class="font-bold text-gold text-sm mb-1">KESIMPULAN</h3>
+                <p class="text-xs leading-relaxed text-gray-200">
+                  Penggunaan
+                  <b class="text-white">FaceNet (Pretrained)</b> terbukti
+                  efektif menangani keterbatasan data (few-shot). Sistem siap
+                  diimplementasikan untuk presensi kelas pintar.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. FOOTER & CREDITS -->
+      <footer
+        class="mt-6 border-t border-gray-800 pt-4 flex justify-between items-end"
+      >
+        <div>
+          <h4 class="text-gold font-bold text-lg">TIM PENGEMBANG</h4>
+          <p class="text-sm font-semibold text-white">Nama Lu (NIM)</p>
+          <p class="text-xs text-gray-500 mt-1">Dosen Pengampu: [Nama Dosen]</p>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="text-right">
+            <p class="text-xs text-gray-400 mb-1">Scan for Source Code</p>
+            <div class="text-xs font-bold text-gold">GITHUB REPO</div>
+          </div>
+          <!-- QR Code Placeholder -->
+          <div class="w-16 h-16 bg-white p-1 rounded">
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://github.com"
+              alt="QR Code"
+              class="w-full h-full opacity-90"
+            />
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
